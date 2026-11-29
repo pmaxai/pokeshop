@@ -62,7 +62,8 @@ export function PriceChart({
         <text x={PAD.l} y={y(max) - 4} className="price-chart__label">
           {eur(max)}
         </text>
-        <text x={PAD.l} y={y(min) + 13} className="price-chart__label">
+        {/* above its line, like the top one: below it would run into the first date */}
+        <text x={PAD.l} y={y(min) - 4} className="price-chart__label">
           {eur(min)}
         </text>
         <text x={PAD.l} y={H - 4} className="price-chart__label">

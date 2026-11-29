@@ -6,7 +6,9 @@ import {
   packLang,
   printingFor,
   printings,
+  tcgdexPng,
   unitValue,
+  valueRange,
   type PackCard,
 } from '../src/pack-cards.ts';
 import { safeNextPath } from '../src/accounts.ts';
@@ -137,4 +139,34 @@ test('safeNextPath keeps only paths of this site', () => {
   assert.equal(safeNextPath('https://evil.example'), null);
   assert.equal(safeNextPath('/a\nb'), null);
   assert.equal(safeNextPath(''), null);
+});
+
+test('price lookup: the value range over the printings, and the PNG for share pictures', () => {
+  const printing = (kind: 'normal' | 'reverse', value: number | null) => ({
+    kind,
+    finish: kind === 'normal' ? 'normal' : 'reverse_holo',
+    eur: value,
+    eur30: null,
+    eurLow: null,
+    usd: null,
+    usdEur: null,
+    value,
+  });
+  const card = (p: ReturnType<typeof printing>[], imageSource: string | null) =>
+    ({ printings: p, imageSource }) as unknown as PackCard;
+  assert.deepEqual(valueRange(card([printing('normal', 0.1), printing('reverse', 0.5)], null)), {
+    low: 0.1,
+    high: 0.5,
+  });
+  assert.deepEqual(valueRange(card([printing('normal', 2), printing('reverse', null)], null)), {
+    low: 2,
+    high: 2,
+  });
+  assert.equal(valueRange(card([printing('normal', null)], null)), null);
+  assert.equal(
+    tcgdexPng(card([], 'https://assets.tcgdex.net/en/sv/sv03.5/199/')),
+    'https://assets.tcgdex.net/en/sv/sv03.5/199/high.png',
+  );
+  assert.equal(tcgdexPng(card([], 'https://example.com/199.jpg')), null);
+  assert.equal(tcgdexPng(card([], null)), null);
 });

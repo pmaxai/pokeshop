@@ -10,7 +10,7 @@ import { LanguageSwitch } from './LanguageSwitch';
 import { SearchPopup } from './SearchPopup';
 import { ThemeToggle } from './ThemeToggle';
 
-export async function SiteHeader({ active }: { active?: 'cards' | 'sets' | 'app' }) {
+export async function SiteHeader({ active }: { active?: 'cards' | 'sets' | 'prices' | 'app' }) {
   const t = await getTranslations('Nav');
   const locale = (await getLocale()) as 'de' | 'en';
   // Reading the cookie makes every page dynamic, which the shop pages are anyway.
@@ -32,6 +32,9 @@ export async function SiteHeader({ active }: { active?: 'cards' | 'sets' | 'app'
           </Link>
           <Link href="/sets" aria-current={active === 'sets' ? 'page' : undefined}>
             {t('sets')}
+          </Link>
+          <Link href="/preise" aria-current={active === 'prices' ? 'page' : undefined}>
+            {t('prices')}
           </Link>
           <Link href="/app" aria-current={active === 'app' ? 'page' : undefined}>
             {t('app')}

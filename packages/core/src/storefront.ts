@@ -22,6 +22,8 @@ export type CatalogFilters = {
   supertypes?: string[];
   /** Category slugs; a card matches when any of its conditions is in one of them. */
   categories?: string[];
+  /** TCGdex card ids: every language, finish and condition of these cards (price lookup). */
+  cardRefs?: string[];
   graded?: boolean;
   priceMin?: number | undefined; // cents
   priceMax?: number | undefined; // cents
@@ -225,6 +227,7 @@ function whereClause(db: Db, f: CatalogFilters, locale: Locale) {
                 WHERE c.slug = ANY(${f.categories!}::text[]))`
         : db``
     }
+    ${nonEmpty(f.cardRefs) ? db`AND p.card_ref = ANY(${f.cardRefs!}::text[])` : db``}
     ${f.graded ? db`AND p.grading_company IS NOT NULL` : db``}
     ${f.priceMin !== undefined ? db`AND p.price_cents >= ${f.priceMin}` : db``}
     ${f.priceMax !== undefined ? db`AND p.price_cents <= ${f.priceMax}` : db``}`;
@@ -427,6 +430,8 @@ export type ProductPage = CatalogTile & {
   updatedAt: Date;
   /** Categories of this card (from any of its conditions), in admin order. */
   categories: { slug: string; name: string }[];
+  /** TCGdex card id: the card's price page */
+  cardRef: string | null;
 };
 
 /** Product by slug in either language (the caller redirects to the canonical one). */
@@ -447,11 +452,13 @@ export async function productBySlug(
       grading_cert: string | null;
       set_logo: string | null;
       updated_at: Date;
+      card_ref: string | null;
       images: { key: string; role: string; width: number | null; height: number | null }[];
     })[]
   >`
     SELECT ${TILE_COLUMNS(db)}, p.description_de, p.description_en, p.series_de, p.series_en,
            p.release_year, p.supertype, p.energy_types, p.grading_cert, cs.logo_url AS set_logo, p.updated_at,
+           p.card_ref,
            coalesce((SELECT json_agg(json_build_object('key', i.storage_key, 'role', i.role, 'width', i.width,
                                                        'height', i.height) ORDER BY (i.role = 'front') DESC, i.position, i.id)
                        FROM product_images i WHERE i.product_id = p.id AND i.status = 'ready'), '[]') AS images
@@ -496,6 +503,7 @@ export async function productBySlug(
     images: r.images,
     setLogo: samplePath(r.set_logo),
     updatedAt: r.updated_at,
+    cardRef: r.card_ref,
   };
 }
 
@@ -573,8 +581,9 @@ export async function setInfo(db: Db, setCode: string, locale: Locale): Promise<
 
 /** Slugs and change dates for the sitemap. */
 export async function sitemapProducts(db: Db) {
-  return db<{ slug: string; slug_en: string | null; updated_at: Date }[]>`
-    SELECT slug, slug_en, updated_at FROM products WHERE status = 'active' AND price_cents IS NOT NULL
+  return db<{ slug: string; slug_en: string | null; updated_at: Date; card_ref: string | null }[]>`
+    SELECT slug, slug_en, updated_at, card_ref FROM products
+     WHERE status = 'active' AND price_cents IS NOT NULL
      ORDER BY id`;
 }
 

@@ -15,6 +15,7 @@
   "Nav": {
     "cards": "Karten",
     "sets": "Sets",
+    "prices": "Preise",
     "searchLabel": "Karten durchsuchen",
     "searchPlaceholder": "Karte, Set oder Nummer – z. B. Glurak 199",
     "searchButton": "Suchen",
@@ -114,7 +115,8 @@
     "soldOutNow": "Gerade ausverkauft",
     "inclVatInsured": "inkl. MwSt., zzgl. versichertem Versand",
     "noVat": "Endpreis, keine USt. (Kleinunternehmer)",
-    "noVatInsured": "Endpreis, keine USt. (Kleinunternehmer), zzgl. versichertem Versand"
+    "noVatInsured": "Endpreis, keine USt. (Kleinunternehmer), zzgl. versichertem Versand",
+    "marketPrices": "Marktpreise dieser Karte"
   },
   "Sets": {
     "title": "Sets",
@@ -1196,5 +1198,42 @@
     "subTitle": "Laufendes Abo",
     "subText": "Ein Abo von der Website oder aus Google Play verlängert sich nach dem Löschen nicht mehr und endet mit dem bezahlten Zeitraum: Beide kündigen wir selbst. Ein Abo aus dem App Store kannst nur du selbst kündigen, auch die zusätzlichen Geräte dazu: auf dem iPhone unter Einstellungen → dein Name → Abos. Das Löschen beendet es nicht. Eine Rückerstattung für den laufenden Zeitraum gibt es dadurch nicht.",
     "privacy": "Mehr dazu, welche Daten die App und das Konto speichern, steht in der <link>Datenschutzerklärung der App</link>."
+  },
+  "Prices": {
+    "metaTitle": "Pokémon-Kartenpreise: Was ist meine Karte wert?",
+    "metaDescription": "Jede Pokémon-Karte nachschlagen: Cardmarket- und TCGplayer-Preise für jede Version, der Preisverlauf und unsere Exemplare im Shop.",
+    "title": "Was ist meine Karte wert?",
+    "lead": "Such jede Pokémon-Karte nach Name, Nummer oder Set und sieh, wofür sie verkauft wird: Cardmarket und TCGplayer, für jede Version.",
+    "label": "Karte",
+    "placeholder": "Name, Nummer oder Set, z. B. glurak 4/102",
+    "submit": "Suchen",
+    "examples": "Zum Beispiel:",
+    "count": "{count, plural, one {# Karte} other {# Karten}}",
+    "none": "Keine Karte passt zu „{q}“. Versuch es mit weniger Wörtern oder der Nummer auf der Karte.",
+    "upTo": "bis {price}",
+    "noPrice": "noch kein Preis",
+    "appHint": "Schneller mit der App: Handy auf die Karte halten und den Preis sehen.",
+    "appLink": "Zur App",
+    "back": "Alle Preise",
+    "pageTitle": "{name} {number} ({set}): Preis",
+    "ogTitle": "{name} {number} ({set}): {price}",
+    "range": "{low} bis {high}",
+    "ogValues": "Marktwert: {list}.",
+    "ogDate": "Preise vom {date}.",
+    "ogShop": "Im Shop ab {price}.",
+    "value": "Marktwert",
+    "valueByPrinting": "Marktwert je nach Version",
+    "noValue": "Für diese Karte gibt es noch keinen Preis.",
+    "source": "Preise vom {date} von Cardmarket und TCGplayer (über TCGdex). Richtwerte, keine Angebote.",
+    "psa": "PSA-10-, 9- und 8-Verkaufspreise gibt es in der App mit dem Zusatzpaket PSA-Preise.",
+    "copy": "Link kopieren",
+    "copied": "Link kopiert",
+    "collection": "Zu meiner Sammlung",
+    "shopTitle": "Im Shop",
+    "shopText": "Unsere Exemplare dieser Karte, in jeder Sprache und Version.",
+    "shopNone": "Diese Karte haben wir gerade nicht.",
+    "shopAll": "Alle Karten ansehen",
+    "appTitle": "Für jede Karte in deiner Hand",
+    "appText": "Die App erkennt Karten mit der Kamera und zeigt sofort ihren Preis, auch ohne Empfang."
   }
 }
