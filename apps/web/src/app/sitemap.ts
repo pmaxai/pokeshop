@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/',
     '/karten',
     '/sets',
+    '/preise',
     '/gutscheine',
     '/zustand',
     '/versand',
@@ -39,7 +40,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const u = both({ pathname: '/veranstaltungen/[slug]', params: { slug: e.slug } });
     entries.push({ url: u.en, alternates: { languages: u } });
   }
-  for (const p of await sitemapProducts(db())) {
+  const products = await sitemapProducts(db());
+  // the price pages of the cards the shop sells (any other card's page is found by its search)
+  for (const card of new Set(products.map((p) => p.card_ref).filter((c) => c !== null))) {
+    const u = both({ pathname: '/preise/[card]', params: { card } });
+    entries.push({ url: u.en, alternates: { languages: u } });
+  }
+  for (const p of products) {
     const u = langs(
       base +
         getPathname({

@@ -16,6 +16,8 @@ export const routing = defineRouting({
     '/karten/[slug]': { de: '/karten/[slug]', en: '/cards/[slug]' },
     '/sets': '/sets',
     '/sets/[set]': '/sets/[set]',
+    '/preise': { de: '/preise', en: '/prices' },
+    '/preise/[card]': { de: '/preise/[card]', en: '/prices/[card]' },
     '/zustand': { de: '/zustand', en: '/condition-guide' },
     '/versand': { de: '/versand-und-zahlung', en: '/shipping-and-payment' },
     '/impressum': { de: '/impressum', en: '/legal-notice' },

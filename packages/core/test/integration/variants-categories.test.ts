@@ -318,3 +318,16 @@ test('the hero shows the three dearest cards in stock with a picture, the deares
                WHERE card_ref = 'sv03.5-025'`;
   }
 });
+
+test('price lookup: every language and condition of a card, nothing else; the product knows its card', async () => {
+  const { items } = await listCatalog(sql, { cardRefs: ['sv03.5-199'], sort: 'price_asc' }, 'en');
+  assert.deepEqual(
+    items.map((t) => [t.sku, conditionsOf(t)]),
+    [
+      [skus.deEX, ['NM', 'EX']],
+      [skus.enNM, ['NM']],
+    ],
+    'the German copies in one tile (Light Played is sold out), the English one in another, no Pikachu',
+  );
+  assert.equal((await productBySlug(sql, slugs.enNM!, 'en'))?.cardRef, 'sv03.5-199');
+});

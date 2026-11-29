@@ -319,6 +319,13 @@ export default async function CardPage({ params }: Props) {
           </dl>
 
           {p.description && <p className="description">{p.description}</p>}
+          {p.cardRef && (
+            <p className="small">
+              <Link href={{ pathname: '/preise/[card]', params: { card: p.cardRef } }}>
+                {t('marketPrices')}
+              </Link>
+            </p>
+          )}
         </div>
       </article>
 

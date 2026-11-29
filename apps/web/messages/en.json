@@ -15,6 +15,7 @@
   "Nav": {
     "cards": "Cards",
     "sets": "Sets",
+    "prices": "Prices",
     "searchLabel": "Search cards",
     "searchPlaceholder": "Card, set or number – e.g. Charizard 199",
     "searchButton": "Search",
@@ -114,7 +115,8 @@
     "soldOutNow": "Just sold out",
     "inclVatInsured": "incl. VAT, plus insured shipping",
     "noVat": "Final price, no VAT (small business)",
-    "noVatInsured": "Final price, no VAT (small business), plus insured shipping"
+    "noVatInsured": "Final price, no VAT (small business), plus insured shipping",
+    "marketPrices": "Market prices of this card"
   },
   "Sets": {
     "title": "Sets",
@@ -1196,5 +1198,42 @@
     "subTitle": "Running subscription",
     "subText": "A subscription from the website or from Google Play no longer renews after deleting and ends with the paid period: we cancel both ourselves. A subscription from the App Store, and any extra devices with it, can only be cancelled by you: on your iPhone under Settings → your name → Subscriptions. Deleting does not end it. Deleting does not refund the current period.",
     "privacy": "More on what data the app and the account keep is in the <link>app's privacy policy</link>."
+  },
+  "Prices": {
+    "metaTitle": "Pokémon card prices: what’s my card worth?",
+    "metaDescription": "Look up any Pokémon card: Cardmarket and TCGplayer prices for every printing, the price history, and our copies for sale.",
+    "title": "What’s my card worth?",
+    "lead": "Search any Pokémon card by name, number or set and see what it sells for: Cardmarket and TCGplayer, for every printing.",
+    "label": "Card",
+    "placeholder": "Name, number or set, e.g. charizard 4/102",
+    "submit": "Search",
+    "examples": "Try:",
+    "count": "{count, plural, one {# card} other {# cards}}",
+    "none": "No card matches “{q}”. Try fewer words or the number on the card.",
+    "upTo": "up to {price}",
+    "noPrice": "no price yet",
+    "appHint": "Faster with the app: point your phone at the card and see its price.",
+    "appLink": "Get the app",
+    "back": "All prices",
+    "pageTitle": "{name} {number} ({set}) price",
+    "ogTitle": "{name} {number} ({set}): {price}",
+    "range": "{low} to {high}",
+    "ogValues": "Market value: {list}.",
+    "ogDate": "Prices of {date}.",
+    "ogShop": "In our shop from {price}.",
+    "value": "Market value",
+    "valueByPrinting": "Market value by printing",
+    "noValue": "There is no price for this card yet.",
+    "source": "Prices of {date} from Cardmarket and TCGplayer (via TCGdex). Guide values, not offers.",
+    "psa": "PSA 10, 9 and 8 sale prices are in the app with the PSA prices add-on.",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "collection": "Add to my collection",
+    "shopTitle": "In our shop",
+    "shopText": "Our copies of this card, in every language and printing.",
+    "shopNone": "We don’t have this card right now.",
+    "shopAll": "Browse all cards",
+    "appTitle": "For every card in your hand",
+    "appText": "The app recognises cards with the camera and shows their price right away, even without signal."
   }
 }

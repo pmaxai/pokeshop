@@ -474,6 +474,23 @@ export async function packCard(
   return (await packCards(db, [id], langs)).get(id) ?? null;
 }
 
+/** The lowest and highest value among a card's printings (EUR); null when none has a price. */
+export function valueRange(c: PackCard): { low: number; high: number } | null {
+  const values = c.printings.map((p) => p.value).filter((v): v is number => v !== null);
+  return values.length ? { low: Math.min(...values), high: Math.max(...values) } : null;
+}
+
+/**
+ * The card's TCGdex picture as PNG, for images drawn on the server (share pictures can't use
+ * WebP); null for pictures from the pack's second source.
+ */
+export function tcgdexPng(c: PackCard): string | null {
+  const src = c.imageSource?.replace(/\/$/, '');
+  return src?.startsWith(TCGDEX_ASSETS) && /^[A-Za-z0-9.:/_-]+$/.test(src)
+    ? `${src}/high.png`
+    : null;
+}
+
 /** The highest value among a card's printings (EUR), for lists. */
 export const topValue = (c: PackCard) =>
   c.printings.reduce<number | null>(
